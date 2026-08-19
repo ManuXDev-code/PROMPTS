@@ -1,0 +1,179 @@
+🧠 PROMPT PARA GEMINI 3 PRO
+Proyecto: Plataforma Generadora de Contratos Masivos (Onboarding RR. HH.) Offline con Local Storage
+Actúa como arquitecto de software full-stack, especialista en RR. HH. y diseñador UX/UI.
+Desarrolla una plataforma web para generar contratos masivos (y documentos de onboarding) a partir de una plantilla y una lista de personal seleccionado, usable en PC y móvil, que funcione offline y guarde todo exclusivamente en Local Storage (sin nube, sin BD externa, sin login).
+________________________________________
+🔒 Restricciones técnicas obligatorias
+❌ No usar base de datos en la nube
+❌ No usar memoria en la nube
+❌ No usar autenticación externa
+✅ Persistencia total en Local Storage
+✅ Funciona offline
+✅ Responsive (PC/móvil)
+✅ HTML + CSS + JavaScript puro (sin frameworks pesados)
+✅ Código modular, claro, comentado
+✅ Importar datos desde CSV (obligatorio) y Excel (opcional)
+✅ Exportar/Importar toda la data en JSON
+✅ Generación y descarga local de documentos (PDF o DOCX) sin servidores
+✅ Manejo robusto de errores y validación
+________________________________________
+✅ OBJETIVO FUNCIONAL
+La app debe permitir:
+Crear/gestionar plantillas de contrato con variables (placeholders)
+Importar una lista de colaboradores (CSV/XLSX)
+Mapear columnas → variables de plantilla
+Generar documentos uno a uno o en lote
+Descargar:
+contrato individual (PDF/DOCX)
+paquete masivo (ZIP) con todos los contratos
+Guardar historiales de generación y configuraciones en Local Storage
+________________________________________
+✅ ESTRUCTURA DE LA PLATAFORMA (6 PÁGINAS)
+Plantillas
+Personal (Importación + Gestión)
+Mapeo de Variables
+Generación Masiva
+Historial / Auditoría
+Configuración + Exportar/Importar
+Navegación por tabs o menú.
+________________________________________
+🟦 PÁGINA 1: PLANTILLAS
+Plantilla: tipos soportados
+Implementar 2 modos (ambos):
+Modo A (Editor de plantilla en texto enriquecido simple):
+textarea/editor básico con placeholders tipo {{NOMBRE}}
+Modo B (Plantilla DOCX):
+subir un .docx como plantilla y reemplazar variables
+(Si el modo DOCX es complejo, prioriza Modo A + export a PDF. Pero ideal: soportar DOCX con librería local.)
+Funcionalidades
+Crear plantilla (nombre, tipo, contenido)
+Vista previa de placeholders detectados (lista de {{VARIABLE}})
+Validar placeholders (sin espacios raros, consistencia)
+Duplicar / editar / eliminar plantilla
+Guardar en Local Storage
+Variables típicas sugeridas (pero editables)
+{{NOMBRE_COMPLETO}}, {{DNI}}, {{CARGO}}, {{AREA}}, {{FECHA_INICIO}}, {{FECHA_FIN}}, {{SUELDO}}, {{TIPO_CONTRATO}}, {{DIRECCION}}, {{CORREO}}, {{TELEFONO}}, {{EMPRESA}}, {{RUC}}, etc.
+________________________________________
+🟦 PÁGINA 2: PERSONAL (IMPORTACIÓN + GESTIÓN)
+Importación obligatoria
+Botón “Cargar CSV” (obligatorio)
+(Opcional) “Cargar Excel”
+Vista previa de filas (primeras 20)
+Confirmación de importación
+Gestión de personal
+Lista con búsqueda y filtros
+Editar un registro manualmente
+Eliminar registros
+Campos por persona (mínimo):
+ID interno
+Nombre completo
+Documento (DNI u otro)
+Cargo / Área
+Fecha inicio
+Sueldo
+Email / Teléfono (opcionales)
+Estado: “pendiente / generado / firmado / descartado” (manual)
+________________________________________
+🟦 PÁGINA 3: MAPEO DE VARIABLES (COLUMNAS → PLACEHOLDERS)
+Objetivo
+Conectar el dataset del personal con la plantilla.
+Requisitos
+Seleccionar una plantilla
+Mostrar placeholders detectados en la plantilla (ej: {{NOMBRE_COMPLETO}})
+Para cada placeholder:
+dropdown para elegir la columna del CSV/Excel
+opción de valor fijo (ej: “EMPRESA = Grupo X”)
+opción de fórmula simple (opcional):
+concatenar (NOMBRES + APELLIDOS)
+formato de fecha
+moneda (formato)
+Validación:
+advertir placeholders sin mapeo
+advertir columnas faltantes
+Guardar mapeo para reutilizar
+________________________________________
+🟦 PÁGINA 4: GENERACIÓN MASIVA
+Flujo
+Seleccionar plantilla
+Seleccionar lista de personal (todos o filtrados)
+Mostrar tabla de selección con checkboxes
+Botón:
+“Generar contrato individual”
+“Generar contratos en lote”
+Requisitos de generación
+Reemplazar placeholders por datos mapeados
+Vista previa antes de descargar (por persona)
+Generación de documentos:
+Opción 1: PDF (recomendado)
+Opción 2: DOCX (opcional, ideal)
+Descarga:
+Individual: descargar archivo
+Masivo: descargar ZIP con todos los archivos nombrados:
+CONTRATO_{{APELLIDO}}_{{NOMBRE}}_{{DNI}}.pdf (ejemplo)
+Marcar registros como “generado” al finalizar
+Manejo de errores
+Si falta un dato obligatorio, mostrarlo y permitir:
+omitir esa persona
+continuar con las demás
+corregir y reintentar
+________________________________________
+🟦 PÁGINA 5: HISTORIAL / AUDITORÍA
+Objetivo
+Trazabilidad de lo generado (local).
+Guardar por cada lote:
+Fecha y hora
+Plantilla usada
+Cantidad de documentos generados
+Lista de IDs/personas incluidas
+Resultado: ok / con errores
+Notas (opcional)
+Acciones
+Ver detalle de un lote
+Re-generar lote (con misma plantilla/mapeo si existe)
+Eliminar registro de historial
+________________________________________
+🟦 PÁGINA 6: CONFIGURACIÓN + EXPORTAR/IMPORTAR
+Configuración
+Datos de empresa por defecto (nombre, RUC, dirección)
+Formato de fecha (DD/MM/YYYY)
+Formato monetario (PEN, USD)
+Lista de campos “obligatorios” por plantilla (configurable)
+Exportar / Importar (obligatorio)
+Exportar todo a JSON:
+plantillas
+personal
+mapeos
+historial
+settings
+Importar JSON:
+validar estructura
+opción sobrescribir vs fusionar
+evitar duplicados por IDs
+________________________________________
+🧩 MODELO DE DATOS EN LOCAL STORAGE (OBLIGATORIO)
+templates[]
+people[]
+mappings[] (por templateId)
+batches[] (historial)
+settings{...}
+Cada objeto con:
+id, createdAt, updatedAt
+________________________________________
+📚 LIBRERÍAS PERMITIDAS (solo si son necesarias)
+Para leer Excel: SheetJS (xlsx)
+Para PDF: jsPDF o html2pdf
+Para ZIP: JSZip
+Todas deben poder funcionar offline (ideal: incluir archivos locales).
+________________________________________
+🎨 UX/UI
+Minimalista, claro
+Flujo guiado paso a paso
+Toasts: “Guardado ✅ / Generado ✅ / Copiado ✅”
+Confirmación al eliminar
+Indicadores de progreso al generar masivo
+________________________________________
+📦 ENTREGABLES ESPERADOS
+index.html
+styles.css
+script.js
+

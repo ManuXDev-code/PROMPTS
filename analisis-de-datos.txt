@@ -1,0 +1,185 @@
+🧠 PROMPT PARA GEMINI 3 PRO
+Proyecto: Plataforma de Análisis de Datos y Visualización (Dashboard) Offline con Local Storage
+Actúa como arquitecto de software full-stack, analista de datos y diseñador UX/UI.
+Desarrolla una plataforma web para cargar datos, analizarlos y visualizarlos en dashboards, usable en PC y móvil, que funcione offline y guarde todo exclusivamente en Local Storage (sin nube, sin BD externa, sin login).
+________________________________________
+🔒 Restricciones técnicas obligatorias
+❌ No usar base de datos en la nube
+❌ No usar memoria en la nube
+❌ No usar autenticación externa
+✅ Persistencia total en Local Storage
+✅ Funciona offline
+✅ Responsive (PC/móvil)
+✅ HTML + CSS + JavaScript puro (sin frameworks pesados)
+✅ Código modular, claro, comentado
+✅ Importar datos desde archivos locales (CSV obligatorio, Excel opcional)
+✅ Exportar/Importar configuración y datasets en JSON
+✅ Manejo robusto de errores y validación de datos
+✅ Evitar dependencias de red; si se usa librería (CSV/Excel/charts), incluir opción local o explicar cómo empaquetarla offline
+________________________________________
+✅ OBJETIVO FUNCIONAL
+El usuario podrá:
+Importar datasets (CSV y opcional Excel)
+Explorar columnas, tipos de datos y calidad (nulos, duplicados)
+Aplicar filtros y transformaciones simples
+Crear visualizaciones (barras, líneas, pastel, dispersión, tabla dinámica simple)
+Guardar dashboards (configuración) y reabrirlos
+Exportar/importar datasets + dashboards
+Todo persistido en Local Storage.
+________________________________________
+✅ ESTRUCTURA DE LA PLATAFORMA (5 PÁGINAS)
+Inicio / Gestión de Datasets
+Exploración + Perfilado de Datos
+Transformaciones + Filtros
+Constructor de Dashboard
+Reportes + Exportar/Importar
+Navegación por tabs o menú.
+________________________________________
+🟦 PÁGINA 1: GESTIÓN DE DATASETS
+Funcionalidades obligatorias
+Botón “Cargar CSV” (obligatorio)
+(Opcional) Botón “Cargar Excel (.xlsx)”
+Permitir nombrar el dataset y describirlo
+Guardar dataset importado en Local Storage (considerar límite; si es muy grande, advertir y ofrecer guardar “muestra”)
+Mostrar lista de datasets:
+Nombre
+Fecha de carga
+Número de filas/columnas
+Acciones:
+Abrir
+Renombrar
+Duplicar (opcional)
+Eliminar (con confirmación)
+Validaciones
+Detectar separador CSV (, ; tab)
+Detectar encabezados
+Manejar comillas, saltos de línea, caracteres especiales
+Si hay errores, mostrar un mensaje claro y sugerir solución
+________________________________________
+🟦 PÁGINA 2: EXPLORACIÓN + PERFILADO DE DATOS
+Exploración
+Mostrar una tabla con paginación (ej: 50 filas por página)
+Búsqueda global en el dataset
+Selección de columnas a visualizar
+Perfilado (data profiling) obligatorio
+Para cada columna:
+Tipo detectado (numérico, texto, fecha, booleano)
+% nulos / vacíos
+Conteo de valores únicos
+Top valores más frecuentes (modo texto/categoría)
+Estadísticos si es numérica:
+min, max, promedio, mediana (si se puede), desviación estándar (opcional)
+Detección básica de duplicados:
+Filas duplicadas exactas (conteo)
+UX
+Panel lateral para ver detalle de una columna seleccionada
+Indicadores simples (barras de % nulos, etc.)
+________________________________________
+🟦 PÁGINA 3: TRANSFORMACIONES + FILTROS
+Objetivo
+Permitir limpieza y preparación simple sin complejidad.
+Transformaciones obligatorias
+Renombrar columnas
+Cambiar tipo de columna (manual: texto ↔ número ↔ fecha)
+Eliminar columnas
+Crear columna calculada simple (opcional):
+concatenación de texto
+suma/resta/multiplicación/división entre columnas numéricas
+Tratamiento de nulos:
+Reemplazar nulos por 0 / promedio / texto “N/A”
+Eliminar duplicados (exactos)
+Filtros obligatorios
+Filtro por columna:
+Texto contiene / empieza / termina
+Numérico: >, <, entre
+Fecha: antes / después / entre
+Guardar “vistas filtradas” con nombre:
+Ej: “Ventas 2025 - Lima”
+Botón “Restablecer filtros”
+(Todas las transformaciones deben poder aplicarse sobre una copia del dataset o como “vista”; ofrecer modo: “No destructivo” por defecto.)
+________________________________________
+🟦 PÁGINA 4: CONSTRUCTOR DE DASHBOARD
+Objetivo
+Construir dashboards personalizables con widgets.
+Requisitos obligatorios
+Crear múltiples dashboards
+Cada dashboard tiene:
+Nombre
+Dataset/vista asociada
+Widgets configurables
+Widgets mínimos obligatorios
+KPI Card:
+Conteo de filas
+Suma / promedio de una columna
+Máximo / mínimo
+Gráfico de barras
+Gráfico de líneas
+Gráfico circular (pie/donut) para categorías
+Dispersión (scatter) para dos numéricas
+Tabla resumida (group by simple):
+agrupar por 1 columna (categoría)
+agregación: suma/promedio/conteo de una columna
+Configuración de cada gráfico
+Selección de columna X e Y
+Agregación (suma, conteo, promedio)
+Orden descendente/ascendente
+Top N categorías (ej: Top 10)
+Título del widget
+Botón “Copiar datos” del widget (tabla o valores)
+UX Layout
+Grid responsive (arrastrar/soltar es opcional; si no, usar “mover arriba/abajo”)
+Botón “Agregar widget”
+Botón “Guardar dashboard”
+Botón “Duplicar dashboard” (opcional)
+Librerías
+Preferible usar Chart.js (o alternativa liviana) pero debe considerarse el uso offline:
+Incluir archivo local o explicar empaquetado offline
+Si no se usa librería, implementar gráficos simples con Canvas/SVG sin dependencias pesadas
+________________________________________
+🟦 PÁGINA 5: REPORTES + EXPORTAR/IMPORTAR
+Reportes obligatorios
+Resumen automático del dataset:
+Columnas numéricas principales con stats
+Categorías top
+Nulos destacados
+Generar “insights básicos” (reglas simples, no IA en nube):
+“La columna X tiene 35% nulos”
+“La categoría A representa el 60% del total”
+“Tendencia creciente/descendente” si hay serie temporal (básico)
+Exportar / Importar (OBLIGATORIO)
+Exportar:
+datasets (o vistas) + dashboards + settings en JSON
+Importar JSON:
+validar estructura
+preguntar: sobrescribir vs fusionar
+Exportar CSV de la vista filtrada (opcional)
+________________________________________
+🧩 MODELO DE DATOS EN LOCAL STORAGE (OBLIGATORIO)
+Proponer una estructura clara:
+datasets[]:
+id, name, description, createdAt, updatedAt
+headers[]
+rows[] (o estructura optimizada)
+detectedTypes{}
+views[]:
+id, datasetId, name
+filters[], transforms[]
+dashboards[]:
+id, name, datasetId o viewId
+widgets[] con configuración completa
+settings:
+theme, pageSize, locale, etc.
+Añadir manejo de tamaño:
+advertir cuando el dataset excede límites del navegador
+opción “guardar muestra” (primeras N filas)
+________________________________________
+✅ CRITERIOS DE CALIDAD
+Validaciones claras y mensajes útiles
+Rendimiento aceptable (paginación y no renderizar miles de filas de golpe)
+Confirmación al eliminar datasets/dashboards
+Guardado automático y feedback (toast: “Guardado ✅ / Copiado ✅”)
+Código organizado por módulos (storage, import, profiling, transforms, charts, dashboard)
+________________________________________
+📦 ENTREGABLES ESPERADOS
+index.html, styles.css, script.js
+

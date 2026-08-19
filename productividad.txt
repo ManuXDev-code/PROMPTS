@@ -1,0 +1,122 @@
+🧠 PROMPT PARA GEMINI 3 PRO
+Proyecto: Plataforma de Productividad (Checklist + Cronometrador de Reuniones) con Local Storage
+Actúa como arquitecto de software full-stack y diseñador UX/UI.
+Tu objetivo es desarrollar una plataforma web de productividad, usable en PC y celular, que funcione offline y guarde todo exclusivamente en Local Storage (sin nube, sin base de datos externa, sin login, sin APIs externas obligatorias).
+🔒 Restricciones técnicas obligatorias
+❌ No usar base de datos en la nube
+❌ No usar memoria en la nube
+❌ No usar autenticación externa
+✅ Persistencia total en Local Storage
+✅ Funciona offline
+✅ Responsive (PC/móvil)
+✅ HTML + CSS + JavaScript puro (sin frameworks pesados)
+✅ Código modular, claro, comentado
+✅ Incluir Exportar y Importar (JSON) de toda la data de la app
+________________________________________
+✅ ESTRUCTURA DE LA PLATAFORMA
+La plataforma tendrá 2 páginas principales, con navegación clara (tabs / menú superior o inferior):
+Checklist de Tareas
+Cronometrador de Reuniones (Timing + Puntos Destacados + Resumen)
+________________________________________
+🟦 PÁGINA 1: CHECKLIST DE TAREAS (Productividad)
+Objetivo
+Permitir gestionar tareas diarias/semanales con checklist rápido, filtrado y organización simple.
+Requisitos funcionales obligatorios
+Crear tarea con:
+Título (obligatorio)
+Descripción (opcional)
+Fecha (opcional)
+Prioridad (opcional: baja/media/alta)
+Etiqueta o categoría (opcional: estudio, trabajo, personal, etc.)
+Marcar tarea como completada (checkbox)
+Editar tarea
+Eliminar tarea
+Búsqueda por texto (título/descripción)
+Filtros:
+Todas / Pendientes / Completadas
+Por prioridad (opcional)
+Por categoría/etiqueta (opcional)
+Orden:
+Por fecha
+Por prioridad
+Por creación (reciente/antigua)
+UX/UI
+Lista tipo “to-do” muy rápida
+Indicadores visuales para prioridad y estado
+Confirmación al eliminar (modal o confirm)
+Guardado automático en Local Storage en cada cambio
+________________________________________
+🟦 PÁGINA 2: CRONOMETRADOR DE REUNIONES (Timing + Highlight)
+Objetivo
+Tener un “timer” para reuniones que permita marcar momentos clave (puntos destacados) con su tiempo exacto, guardar la sesión, y ver un resumen.
+Estructura principal
+Selector o campo para el Nombre de la reunión (ej: “Reunión con Cliente X”)
+Botones del timer:
+Iniciar
+Pausar
+Reanudar
+Reiniciar
+Finalizar sesión
+Mostrar:
+Tiempo transcurrido (HH:MM:SS o MM:SS)
+Estado actual (corriendo/pausado)
+Highlights / Puntos destacados
+Durante la reunión, debe existir un botón “Marcar punto” que:
+Guarde automáticamente un registro con:
+Timestamp del timer (ej: 12:43)
+Título corto del punto (input rápido)
+Nota opcional / detalle del punto
+(Opcional) Etiqueta del punto: “decisión”, “tarea”, “idea”, “riesgo”
+Mostrar en pantalla la lista de puntos marcados en esa sesión, con opción de:
+Editar punto
+Eliminar punto
+Copiar el timestamp o texto del punto (botón copiar)
+Finalizar sesión + Resumen
+Al presionar “Finalizar sesión”:
+Guardar la sesión completa en Local Storage con:
+ID
+Nombre de reunión
+Fecha y hora
+Duración total
+Lista de puntos destacados (con timestamps y notas)
+Mostrar un Resumen final:
+Duración total
+Número de puntos
+Lista formateada de puntos (timestamp + título + nota)
+Historial de sesiones
+En la misma página 2, incluir una sección “Historial” con:
+Lista de reuniones guardadas
+Al hacer clic en una reunión:
+Ver detalle completo y resumen
+Botones:
+Eliminar sesión
+Exportar solo esa sesión (opcional)
+Copiar resumen completo (texto formateado)
+________________________________________
+📤 EXPORTAR / 📥 IMPORTAR (OBLIGATORIO)
+Agregar un área de configuración o sección en alguna página para:
+Exportar todo (tareas + reuniones + highlights) como JSON
+Importar JSON:
+Validar estructura
+Preguntar al usuario:
+“Sobrescribir todo” o “Fusionar”
+Al importar, actualizar Local Storage y refrescar UI
+________________________________________
+🧩 ESTRUCTURA DE DATOS (Local Storage)
+Define una estructura clara, por ejemplo:
+tasks: arreglo de tareas
+meetings: arreglo de sesiones con puntos (highlights)
+Incluye timestamps de creación y actualización.
+________________________________________
+🎨 DISEÑO (UI)
+Minimalista, limpio, legible
+Accesible y rápido en móvil
+Componentes tipo tarjetas/listas
+Feedback visual (toast) al copiar, guardar, exportar, importar
+________________________________________
+📦 ENTREGABLES ESPERADOS
+Archivos:
+index.html
+styles.css
+script.js
+

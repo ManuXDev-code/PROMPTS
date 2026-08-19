@@ -1,0 +1,107 @@
+🧠 PROMPT PARA GEMINI 3 PRO
+Proyecto: Agenda Digital con IA Generativa (Local Storage)
+________________________________________
+Actúa como un arquitecto de software full-stack y diseñador UX/UI.
+Tu objetivo es desarrollar una plataforma web de agenda digital, funcional tanto en PC como en dispositivos móviles, utilizando HTML, CSS y JavaScript puro (sin frameworks pesados), y almacenando toda la información exclusivamente en Local Storage del navegador.
+🔒 Restricciones técnicas obligatorias
+❌ No usar bases de datos en la nube
+❌ No usar memoria en la nube
+❌ No usar autenticación externa
+✅ Todo debe persistirse usando Local Storage
+✅ La aplicación debe funcionar offline
+✅ Diseño responsive (PC y celular)
+✅ Código claro, modular y comentado
+________________________________________
+📄 ESTRUCTURA GENERAL DE LA PLATAFORMA
+La plataforma tendrá 3 páginas principales, accesibles mediante navegación clara (menú superior o inferior):
+________________________________________
+🟦 PÁGINA 1: PLAN DE VIDA
+Esta página funciona como un espacio de reflexión y planificación personal a largo plazo.
+Funcionalidades obligatorias:
+Debe permitir escribir, editar y guardar automáticamente en Local Storage los siguientes bloques:
+Objetivos a largo plazo
+Campo de texto libre
+Opción de agregar fecha objetivo
+Hábitos
+Lista editable de hábitos personales
+Compromisos
+Lista de compromisos personales o profesionales
+Salud
+Campo para escribir objetivos y estado deseado de salud
+Lo que tengo ahora
+Texto libre para describir situación actual
+Lo que quiero lograr en un año
+Campo editable con proyección futura
+Lo que he logrado después de un año
+Campo editable para revisión futura
+Análisis FODA
+Cuatro campos separados:
+Fortalezas
+Oportunidades
+Debilidades
+Amenazas
+Requisitos UX:
+Campos claramente diferenciados
+Guardado automático en Local Storage
+Posibilidad de editar en cualquier momento
+Diseño visual limpio y motivador
+________________________________________
+🟦 PÁGINA 2: CALENDARIO Y AGENDA DIARIA
+Esta página funciona como agenda operativa diaria.
+Vista mensual:
+Mostrar un calendario mensual por vez
+Navegación entre meses (anterior / siguiente)
+Cada mes debe mostrar:
+Días del mes
+Indicador visual si un día tiene anotaciones
+Un resumen corto mensual (opcional)
+Vista diaria:
+Al hacer clic en un día:
+Navegar a la vista de detalle del día
+Mostrar fecha claramente
+Campo de texto para anotaciones del día
+Guardado automático por día en Local Storage
+Funcionalidades adicionales:
+Botón “Exportar Agenda”
+Descarga de toda la agenda (plan de vida + calendario + apuntes) en formato JSON
+Botón “Importar Agenda”
+Cargar un archivo JSON previamente exportado
+Sobrescribir o fusionar datos (preguntar al usuario)
+________________________________________
+🟦 PÁGINA 3: APUNTES POR CATEGORÍA
+Esta página funciona como un repositorio de apuntes organizados.
+Cada apunte debe contener:
+Nombre / Título
+Descripción
+Enlace web
+Categoría (ejemplos: libros, música, aprendizaje, recursos, etc.)
+Funcionalidades obligatorias:
+Crear nuevo apunte
+Editar apunte
+Eliminar apunte
+Filtrar apuntes por categoría (selector desplegable)
+Funcionalidad clave de copiado rápido:
+Cada uno de los siguientes elementos debe tener un botón de copiar individual:
+Copiar nombre
+Copiar descripción
+Copiar enlace web
+Copiar categoría
+Esto debe permitir copiar y pegar rápidamente en cualquier otro espacio externo.
+UX adicional:
+Visualización clara tipo tarjetas o lista
+Categorías visibles
+Respuesta visual al copiar (ej: “Copiado ✅”)
+________________________________________
+🎨 DISEÑO Y EXPERIENCIA DE USUARIO
+Estilo minimalista, claro y ordenado
+Tipografía legible
+Colores neutros y agradables
+Navegación intuitiva
+Optimizado para uso diario prolongado
+________________________________________
+📦 ENTREGABLES ESPERADOS
+Código completo:
+index.html
+styles.css
+script.js
+

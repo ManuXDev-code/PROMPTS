@@ -1,0 +1,206 @@
+🧠 PROMPT PARA GEMINI 3 PRO
+Proyecto: Plataforma de Compras y Servicios (Requerimientos + Cotización) con Local Storage
+Actúa como arquitecto de software full-stack y diseñador UX/UI.
+Tu objetivo es desarrollar una plataforma web para el área de compras y servicios, usable en PC y celular, que funcione offline y guarde todo exclusivamente en Local Storage (sin nube, sin base de datos externa, sin login, sin APIs externas obligatorias).
+La plataforma debe permitir que el usuario:
+Registre/pegue un requerimiento recibido de un cliente (interno o externo).
+Use una base de datos de ejemplo local (catálogo de productos/servicios con precios) para calcular:
+Cotización formal para clientes externos (con márgenes, impuestos opcionales, formato imprimible).
+Costo general interno (sin formato comercial, solo costos y resumen).
+________________________________________
+🔒 Restricciones técnicas obligatorias
+❌ No usar base de datos en la nube
+❌ No usar memoria en la nube
+❌ No usar autenticación externa
+✅ Persistencia total en Local Storage
+✅ Funciona offline
+✅ Responsive (PC/móvil)
+✅ HTML + CSS + JavaScript puro (sin frameworks pesados)
+✅ Código modular, claro, comentado
+✅ Incluir Exportar y Importar (JSON) de toda la data de la app
+✅ No depender de APIs externas para funcionar (todo debe correr local)
+________________________________________
+✅ ESTRUCTURA DE LA PLATAFORMA
+La plataforma tendrá 3 páginas principales con navegación clara (tabs / menú superior o inferior):
+Catálogo (Base de Datos de Ejemplo)
+Requerimientos (Ingreso + Procesamiento)
+Cotizaciones / Costos (Generación + Historial + Exportables)
+________________________________________
+🟦 PÁGINA 1: CATÁLOGO (Base de datos de ejemplo local)
+Objetivo
+Mantener una base local de productos y servicios con precios y reglas básicas para el cálculo.
+Requisitos funcionales obligatorios
+CRUD de ítems del catálogo:
+Crear ítem (Producto/Servicio)
+Editar ítem
+Eliminar ítem (confirmación obligatoria)
+Campos por ítem:
+Código/SKU (obligatorio, único)
+Nombre (obligatorio)
+Tipo: producto / servicio (obligatorio)
+Descripción (opcional)
+Unidad (opcional: unidad, hora, día, paquete, kg, etc.)
+Precio base (obligatorio)
+Moneda (opcional, por defecto PEN)
+Categoría (opcional: TI, logística, mantenimiento, etc.)
+Proveedor sugerido (opcional)
+Impuesto aplicable (opcional: sí/no o porcentaje)
+Tiempo de entrega estimado (opcional)
+Búsqueda por texto (código/nombre/descripción)
+Filtros:
+Por tipo (producto/servicio)
+Por categoría
+Orden:
+Por nombre
+Por precio
+Por creación (reciente/antiguo)
+Guardado automático en Local Storage en cada cambio
+UX/UI
+Vista en tabla responsive o tarjetas
+Indicadores visuales por tipo y categoría
+Botón rápido “Agregar al requerimiento” (opcional)
+________________________________________
+🟦 PÁGINA 2: REQUERIMIENTOS (Ingreso + Procesamiento)
+Objetivo
+Permitir que el usuario registre el requerimiento tal como lo recibe y lo convierta en una lista estructurada de ítems cotizables usando el catálogo local.
+Requisitos funcionales obligatorios
+A) Crear requerimiento
+Campos del requerimiento:
+ID autogenerado
+Tipo de cliente: Interno / Externo (obligatorio)
+Nombre del solicitante (obligatorio)
+Área/Empresa (opcional)
+Correo / Teléfono (opcional)
+Fecha requerida (opcional)
+Descripción / texto del requerimiento (obligatorio)
+Un área tipo “pegar texto” (multilínea)
+B) Convertir requerimiento a ítems (modo asistido)
+Debe existir un botón “Procesar requerimiento” que:
+Permita al usuario armar el detalle del requerimiento con:
+Selector/buscador del catálogo para agregar ítems
+Cantidad
+Unidad (auto o editable)
+Precio unitario (auto del catálogo, editable con advertencia)
+Descuento (opcional)
+Observación por línea (opcional)
+Debe incluir un modo rápido:
+“Agregar ítem manual” (si no existe en catálogo) y opción “Guardar en catálogo”
+C) Validaciones
+No permitir cantidades vacías o 0
+Alertar si hay ítems manuales sin precio
+Guardar timestamps:
+createdAt / updatedAt
+UX/UI
+Flujo en pasos tipo wizard:
+Datos del requerimiento
+Detalle de ítems
+Resumen previo
+Feedback visual (toast) al guardar, actualizar, agregar ítem, etc.
+________________________________________
+🟦 PÁGINA 3: COTIZACIONES / COSTOS (Generación + Historial)
+Objetivo
+Generar automáticamente:
+Cotización formal (para Externo)
+Costo interno (para Interno)
+Y almacenar el historial.
+Requisitos funcionales obligatorios
+A) Parámetros de cálculo
+En la cabecera del documento permitir configurar:
+Moneda
+IGV / Impuesto:
+Toggle incluir/no incluir
+Porcentaje editable (por defecto 18% si aplica)
+Margen (solo externo):
+porcentaje editable
+Costos adicionales (opcionales):
+Envío/logística
+Instalación
+Urgencia
+Otros (campo libre + monto)
+B) Generación de documento
+Al presionar “Generar”:
+Calcular:
+Subtotal (suma líneas)
+Descuentos (si aplica)
+Margen (si externo)
+Impuestos (si aplica)
+Total final
+Mostrar un documento en pantalla con:
+Encabezado (nombre de documento, fecha, ID)
+Datos del solicitante
+Tabla de ítems (cantidad, unidad, descripción, unitario, total línea)
+Resumen de totales
+Notas/condiciones (solo externo):
+Validez de cotización (editable)
+Tiempo de entrega (editable)
+Forma de pago (editable)
+C) Salidas
+Botón “Copiar cotización/costo” (texto formateado para pegar en correo/WhatsApp)
+Botón “Imprimir / Guardar como PDF” usando window.print() con estilo print CSS
+Botón “Duplicar” (crear nueva a partir de una existente)
+Botón “Eliminar” (confirmación obligatoria)
+D) Historial
+Lista de cotizaciones/costos guardados con:
+Fecha
+Cliente interno/externo
+Nombre solicitante
+Total
+Estado (borrador/final) opcional
+Al hacer clic:
+Ver detalle completo
+Editar parámetros y regenerar
+Exportar solo esa cotización (opcional)
+________________________________________
+📤 EXPORTAR / 📥 IMPORTAR (OBLIGATORIO)
+Agregar una sección “Configuración / Datos” para:
+Exportar todo (JSON)
+Debe exportar:
+Catálogo
+Requerimientos
+Cotizaciones/costos
+Configuración (moneda por defecto, IGV, etc.)
+Importar JSON
+Validar estructura
+Preguntar:
+“Sobrescribir todo”
+“Fusionar”
+Al importar, actualizar Local Storage y refrescar UI
+Mostrar resumen post-importación:
+cuántos ítems de catálogo
+cuántos requerimientos
+cuántas cotizaciones
+________________________________________
+🧩 ESTRUCTURA DE DATOS (Local Storage)
+Define una estructura clara, por ejemplo:
+catalog: arreglo de productos/servicios
+requirements: arreglo de requerimientos con líneas
+quotes: arreglo de cotizaciones/costos generados
+settings: objeto de configuración general
+Cada entidad debe incluir:
+id
+createdAt
+updatedAt
+________________________________________
+🎨 DISEÑO (UI)
+Minimalista, limpio, legible
+Accesible y rápido en móvil
+Componentes tipo tarjetas/listas/tablas responsive
+Estados vacíos con mensajes (“Aún no hay catálogo”, “Aún no hay cotizaciones”)
+Feedback visual (toast) al copiar, guardar, exportar, importar
+Confirmación de acciones destructivas (modales)
+________________________________________
+📦 ENTREGABLES ESPERADOS
+Archivos:
+index.html
+styles.css
+script.js
+Requisitos adicionales:
+Navegación por tabs
+Código modular (separar lógica de catálogo, requerimientos, cotización, storage, UI)
+Comentarios claros para mantenimiento
+________________________________________
+✅ INSTRUCCIONES FINALES PARA GEMINI
+Desarrolla la aplicación completa respetando todas las restricciones.
+Incluye datos de ejemplo iniciales en el catálogo (mínimo 15 ítems variados).
+Asegura persistencia total en Local Storage y funcionamiento offline.
+

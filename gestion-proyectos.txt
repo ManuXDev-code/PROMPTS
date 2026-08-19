@@ -1,0 +1,178 @@
+🧠 PROMPT PARA GEMINI 3 PRO
+Proyecto: Plataforma de Gestión de Proyectos basada en Alcance importado desde Excel (Local Storage, Offline)
+Actúa como arquitecto de software full-stack, analista de proyectos y diseñador UX/UI.
+Desarrolla una plataforma web offline (PC y móvil) para gestión de proyectos, cuyo núcleo es la carga de un Excel con una tabla de alcance.
+La plataforma debe importar esa tabla, convertirla en estructura interna y permitir gestionar el proyecto desde ahí.
+Toda la información debe guardarse solo en Local Storage, sin nube, sin BD externa, sin login.
+________________________________________
+🔒 Restricciones técnicas obligatorias
+❌ No usar base de datos en la nube
+❌ No usar memoria en la nube
+❌ No usar autenticación externa
+✅ Persistencia total en Local Storage
+✅ Funciona offline
+✅ Responsive (PC/móvil)
+✅ HTML + CSS + JavaScript puro (sin frameworks pesados)
+✅ Código modular, claro, comentado
+✅ Importar Excel + Exportar/Importar JSON de toda la data
+✅ Validación y manejo de errores al importar
+________________________________________
+✅ OBJETIVO FUNCIONAL
+El usuario sube un archivo Excel con una tabla de alcance (scope).
+La app debe:
+Leer el Excel localmente (sin subirlo a ningún servidor)
+Detectar/seleccionar la hoja y la tabla
+Mapear columnas a campos del sistema
+Construir un proyecto con entregables/tareas/actividades desde esa tabla
+Permitir seguimiento de avance, responsables, fechas, estados y notas
+Guardar todo en Local Storage
+________________________________________
+📄 ESTRUCTURA DE LA PLATAFORMA (4 PÁGINAS)
+Importación + Configuración del Proyecto (Excel → Alcance)
+Backlog / Alcance del Proyecto (tabla editable + estados)
+Cronograma / Vista por Fases y Fechas (simple)
+Dashboard / Reportes (avance y exportables)
+Navegación por tabs o menú.
+________________________________________
+🟦 PÁGINA 1: IMPORTACIÓN EXCEL + CONFIGURACIÓN
+Importación obligatoria
+Botón “Cargar Excel” (.xlsx)
+La lectura debe hacerse localmente en el navegador
+Usar una librería liviana para leer Excel (ej: SheetJS/xlsx) pero sin frameworks de UI
+Flujo de importación
+Mostrar lista de hojas del Excel y permitir seleccionar una
+Mostrar una vista previa de las primeras filas detectadas
+Permitir al usuario hacer mapeo de columnas (dropdowns):
+ID (opcional)
+Fase / Proceso (opcional)
+Entregable / Ítem (obligatorio)
+Descripción (opcional)
+Responsable (opcional)
+Fecha inicio (opcional)
+Fecha fin (opcional)
+Duración (opcional)
+Dependencias (opcional)
+Prioridad (opcional)
+Estado (opcional)
+Criterios de aceptación (opcional)
+Botón “Importar y crear proyecto”
+Metadatos del proyecto (formulario)
+Nombre del proyecto
+Cliente (opcional)
+Fecha de inicio del proyecto (opcional)
+Fecha fin estimada (opcional)
+Objetivo del proyecto (opcional)
+Notas generales (opcional)
+Validación obligatoria
+Si falta la columna “Entregable/Ítem”, no permitir importar
+Mostrar errores claros: fechas inválidas, columnas vacías, filas incompletas
+Generar IDs internos si el Excel no trae ID
+________________________________________
+🟦 PÁGINA 2: BACKLOG / ALCANCE (TABLA PRINCIPAL)
+Objetivo
+Convertir la tabla importada en un backlog editable.
+Funcionalidades obligatorias
+Mostrar tabla con columnas del alcance
+Cada fila es un “Ítem de Alcance” (entregable / actividad)
+Permitir:
+Editar campos en línea (inline)
+Cambiar estado con selector
+Agregar notas/comentarios
+Adjuntar links (opcional)
+Marcar % avance (0 a 100)
+Eliminar fila (con confirmación)
+Agregar nuevo ítem manualmente
+Estados recomendados
+No iniciado
+En progreso
+Bloqueado
+En revisión
+Completado
+Filtros / búsqueda
+Buscar por texto
+Filtrar por:
+Estado
+Responsable
+Fase
+Prioridad
+Ordenar por:
+Fecha fin
+Prioridad
+Estado
+% avance
+UX
+Indicadores visuales por estado
+Badges por prioridad
+Guardado automático en Local Storage
+________________________________________
+🟦 PÁGINA 3: CRONOGRAMA (VISTA SIMPLE)
+Objetivo
+Visualizar fechas y fases sin usar librerías complejas.
+Requisitos
+Vista por “Fases” (agrupación por fase/proceso)
+Dentro de cada fase, listar ítems con:
+Entregable
+Responsable
+Fecha inicio/fin
+Estado
+% avance
+Si existen fechas, mostrar un mini “timeline” simple:
+Barras con CSS (no gráficos complejos)
+Permitir navegar por mes/semana (simple: filtros por rango)
+________________________________________
+🟦 PÁGINA 4: DASHBOARD / REPORTES
+Métricas obligatorias
+Total de ítems del alcance
+Ítems completados / en progreso / bloqueados
+% avance global (promedio ponderado simple por ítems)
+Avance por fase
+Próximos vencimientos (items con fecha fin cercana)
+Bloqueos activos (listado)
+Exportables
+Botón “Copiar resumen” (texto formateado)
+Botón “Exportar proyecto” (JSON)
+(Opcional) Exportar CSV del backlog
+________________________________________
+📤 EXPORTAR / 📥 IMPORTAR (OBLIGATORIO)
+Exportar toda la data del proyecto en JSON (incluye: metadatos, backlog, estados, notas, configuración de mapeo)
+Importar JSON:
+Validar estructura
+Preguntar: Sobrescribir vs Fusionar
+Importar Excel puede crear un nuevo proyecto o actualizar uno existente:
+Modo “crear nuevo”
+Modo “actualizar” por ID (si existe en Excel)
+________________________________________
+🧩 MODELO DE DATOS EN LOCAL STORAGE (OBLIGATORIO)
+Estructura sugerida:
+projects[] (soporte para múltiples proyectos)
+projectId
+meta{...}
+scopeItems[]:
+itemId
+phase
+title (entregable/ítem)
+description
+owner
+startDate
+endDate
+duration
+dependencies[]
+priority
+status
+progress (0-100)
+acceptanceCriteria
+notes[]
+links[]
+createdAt, updatedAt
+settings{...}
+lastImportMapping{...}
+________________________________________
+⚙️ Requisitos adicionales de calidad
+Manejo de errores robusto (Excel mal formado, hoja vacía, celdas raras)
+Datos persistentes entre sesiones
+Sin dependencias de red (offline)
+Código bien organizado por módulos (storage, ui, import, export, project)
+________________________________________
+📦 ENTREGABLES ESPERADOS
+index.html, styles.css, script.js
+

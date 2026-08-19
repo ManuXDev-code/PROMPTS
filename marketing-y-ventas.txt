@@ -1,0 +1,205 @@
+🧠 PROMPT PARA GEMINI 3 PRO
+Proyecto: Plataforma de Marketing Planner (RRSS) + CRM Local de Leads (Offline, Local Storage)
+Actúa como arquitecto de software full-stack, growth marketer y diseñador UX/UI.
+Desarrolla una plataforma web que permita planificar contenido para redes sociales y gestionar leads tipo CRM, usable en PC y móvil, que funcione offline y guarde todo exclusivamente en Local Storage (sin nube, sin BD externa, sin login).
+________________________________________
+🔒 Restricciones técnicas obligatorias
+❌ No usar base de datos en la nube
+❌ No usar memoria en la nube
+❌ No usar autenticación externa
+✅ Persistencia total en Local Storage
+✅ Funciona offline
+✅ Responsive (PC/móvil)
+✅ HTML + CSS + JavaScript puro (sin frameworks pesados)
+✅ Código modular, claro, comentado
+✅ Exportar/Importar toda la data en JSON
+✅ Validación y manejo robusto de errores
+✅ Cuidar privacidad: todo queda en el dispositivo
+________________________________________
+✅ OBJETIVO FUNCIONAL
+La plataforma debe permitir:
+Planificar contenido por canal (Instagram, TikTok, LinkedIn, YouTube, Facebook, etc.)
+Gestionar un calendario editorial con estados (idea, en producción, programado, publicado, reciclaje)
+Guardar creatividades y links (no archivos pesados; preferible links)
+Gestionar leads en un CRM local (pipeline + tareas + notas + historial)
+Conectar contenido ↔ campañas ↔ leads (relación simple)
+Reportes básicos (publicaciones, embudo, conversión manual, seguimiento)
+________________________________________
+✅ ESTRUCTURA DE LA PLATAFORMA (6 PÁGINAS)
+Dashboard (Resumen)
+Calendario Editorial / Planificador de Contenido
+Biblioteca de Contenido (Ideas, Plantillas, Assets, Copiado rápido)
+Campañas (UTM manual + objetivos)
+CRM Local de Leads (Pipeline tipo Kanban + ficha del lead)
+Reportes + Exportar/Importar
+Navegación por tabs o menú.
+________________________________________
+🟦 PÁGINA 1: DASHBOARD (RESUMEN)
+Mostrar (KPIs simples)
+Contenidos planeados esta semana / mes
+Contenidos publicados (marcados manualmente)
+Contenidos en producción / pendientes
+Leads nuevos (últimos 7/30 días)
+Leads por etapa del pipeline
+“Tareas pendientes” (seguimientos agendados)
+Alertas
+Publicaciones vencidas (fecha pasada y no publicadas)
+Leads sin seguimiento (X días sin actividad)
+________________________________________
+🟦 PÁGINA 2: CALENDARIO EDITORIAL / PLANIFICADOR
+Objetivo
+Planificar publicaciones por fecha y canal.
+Requisitos funcionales
+Vista mensual (mes a mes) + vista semanal (opcional)
+Cada día puede tener múltiples publicaciones (cards dentro del día)
+Crear publicación con:
+Canal / Red social (obligatorio)
+Fecha y hora (opcional, recomendado)
+Formato (post, reel, story, carrusel, live, email, blog, etc.)
+Pilar de contenido (opcional: educación, venta, comunidad, marca)
+Objetivo (awareness, leads, venta, engagement)
+Copy (texto principal) + CTA
+Hashtags (opcional)
+Link (drive/canva/figma/yt) (opcional)
+Estado (obligatorio): Idea / En producción / Programado / Publicado / Reciclaje
+Responsable (opcional)
+Campaña asociada (opcional)
+Acciones:
+Editar / Duplicar / Mover de fecha (reprogramar)
+Marcar como “Publicado”
+Copiar rápido: copy, hashtags, CTA, link
+Filtros:
+Por canal
+Por estado
+Por campaña
+Por pilar
+________________________________________
+🟦 PÁGINA 3: BIBLIOTECA DE CONTENIDO (IDEAS + ASSETS)
+Objetivo
+Tener un repositorio de ideas y recursos reutilizables.
+Cada ítem de biblioteca
+Título
+Tipo: Idea / Plantilla / Script / Hook / CTA / Asset link
+Descripción / notas
+Canal recomendado
+Pilar
+Enlace (opcional)
+Etiquetas (tags)
+Funcionalidades
+Crear / editar / eliminar
+Buscar y filtrar (tipo, canal, pilar, tags)
+Copiado rápido por campo (título, descripción, link, tags)
+Botón “Convertir en publicación”:
+crea un post en el calendario con campos prellenados
+________________________________________
+🟦 PÁGINA 4: CAMPAÑAS (GESTIÓN SIMPLE)
+Objetivo
+Organizar acciones por campañas y vincularlas a contenido y leads.
+Cada campaña
+Nombre
+Objetivo (awareness/leads/ventas)
+Fecha inicio/fin
+Canales
+Presupuesto (opcional)
+Mensaje clave
+UTM builder (manual):
+source, medium, campaign, content, term
+Generar URL con parámetros para copiar
+Estado: activa / pausada / finalizada
+Notas
+Funcionalidades
+Ver publicaciones asociadas
+Ver leads asociados
+Copiar UTM generado
+________________________________________
+🟦 PÁGINA 5: CRM LOCAL DE LEADS (PIPELINE + FICHA)
+Pipeline estilo Kanban (obligatorio)
+Etapas configurables (por defecto):
+Nuevo
+Contactado
+Calificado
+Propuesta enviada
+Negociación
+Ganado
+Perdido
+Lead (campos)
+Nombre (o empresa)
+Persona de contacto (opcional)
+Canal de origen (IG, LinkedIn, Web, Referido, etc.)
+Campaña asociada (opcional)
+Estado del pipeline (obligatorio)
+Valor estimado (opcional)
+Email / WhatsApp / teléfono (opcional)
+Link a perfil (LinkedIn/IG) (opcional)
+Notas
+Etiquetas
+Fecha de creación
+Próximo seguimiento (fecha + hora)
+Responsable (opcional)
+Interacciones obligatorias
+Arrastrar entre columnas (si no, botón “mover a etapa”)
+Crear / editar / eliminar lead
+Búsqueda global
+Filtros por:
+Etapa
+Canal origen
+Campaña
+Responsable
+Etiquetas
+Acciones rápidas:
+Copiar datos (nombre, contacto, notas)
+Marcar “Ganado” o “Perdido” con motivo
+Crear tarea de seguimiento
+Historial de actividades (obligatorio)
+Dentro de cada lead:
+Registrar actividades manuales:
+Llamada / mensaje / reunión / email / nota
+Fecha y descripción
+Esto sirve para ver “última actividad” y alertas de seguimiento
+________________________________________
+🟦 PÁGINA 6: REPORTES + EXPORTAR/IMPORTAR
+Reportes básicos (manuales, sin integración externa)
+Contenido por canal (conteo por mes)
+Estado del contenido (idea/producción/programado/publicado)
+Leads por etapa del pipeline
+Leads por origen
+Conversión simple (conteo):
+nuevos → ganados / perdidos (proporción)
+Tareas de seguimiento vencidas
+Exportar / Importar (obligatorio)
+Exportar todo a JSON:
+publicaciones, biblioteca, campañas, leads, etapas, settings
+Importar JSON:
+validar estructura
+opción sobrescribir vs fusionar
+evitar duplicados usando IDs
+________________________________________
+🧩 MODELO DE DATOS EN LOCAL STORAGE (OBLIGATORIO)
+Estructura sugerida:
+settings:
+canales[], pilares[], estadosContenido[], etapasPipeline[]
+posts[] (calendario)
+contentLibrary[]
+campaigns[]
+leads[]
+leadActivities[] (o embebido dentro del lead)
+Cada objeto con:
+id, createdAt, updatedAt
+Relaciones:
+post.campaignId (opcional)
+lead.campaignId (opcional)
+lead.originChannel
+post.linkedLeadIds (opcional)
+________________________________________
+🎨 UX/UI
+Minimalista y rápido
+Mobile-first
+Toasts: “Guardado ✅ / Copiado ✅ / Exportado ✅”
+Confirmación al eliminar
+Accesibilidad básica
+________________________________________
+📦 ENTREGABLES ESPERADOS
+index.html
+styles.css
+script.js
+

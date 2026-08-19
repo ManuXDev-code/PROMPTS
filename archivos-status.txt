@@ -1,0 +1,140 @@
+🧠 PROMPT PARA GEMINI 3 PRO
+Proyecto: Plataforma de Gestión de Archivos + Registro de Status por Hora (Local Storage, Offline)
+Actúa como arquitecto de software full-stack y diseñador UX/UI.
+Desarrolla una plataforma web offline para PC y móvil, que permita gestionar información tipo “archivo” (documentos/links/notas) y además llevar un registro de status de trabajo por hora puntual.
+Toda la información debe guardarse solo en Local Storage (sin nube, sin BD externa, sin login).
+________________________________________
+🔒 Restricciones técnicas obligatorias
+❌ No usar base de datos en la nube
+❌ No usar memoria en la nube
+❌ No usar autenticación externa
+✅ Persistencia total en Local Storage
+✅ Funciona offline
+✅ Responsive (PC/móvil)
+✅ HTML + CSS + JavaScript puro (sin frameworks pesados)
+✅ Código modular, claro, comentado
+✅ Exportar / Importar todo en JSON
+✅ Validar datos al importar
+________________________________________
+✅ ESTRUCTURA DE LA PLATAFORMA (3 PÁGINAS)
+Gestión de Archivos e Información
+Status por Hora (Time-Status Tracker)
+Resumen / Reportes (por día, semana, mes + export)
+Navegación clara por tabs o menú.
+________________________________________
+🟦 PÁGINA 1: GESTIÓN DE ARCHIVOS E INFORMACIÓN
+Objetivo
+Registrar y organizar “items” de información (como si fueran archivos), incluyendo notas, enlaces, etiquetas, y adjuntos simples (si es posible).
+Cada “Registro/Archivo” debe incluir (campos obligatorios y opcionales):
+Título / Nombre (obligatorio)
+Descripción / Notas (opcional, multilinea)
+Categoría (obligatorio; ej: Clientes, Proyectos, Personal, Estudio, Finanzas)
+Etiquetas (opcional; múltiples tags)
+Enlace web (opcional; validación URL básica)
+Fecha (auto: creación + edición)
+Prioridad (opcional: baja/media/alta)
+Estado (opcional: pendiente/en progreso/completado/archivado)
+Funcionalidades obligatorias:
+Crear / Editar / Eliminar registros
+Buscar por texto (título/descripcion/tags)
+Filtrar por:
+Categoría
+Estado
+Prioridad
+Etiquetas
+Ordenar por:
+Fecha creación / fecha edición
+Prioridad
+Alfabético
+Vista tipo tarjetas o lista con detalle expandible
+Copiado rápido (igual que plataforma anterior):
+Botón para copiar rápidamente:
+Título
+Descripción
+Enlace
+Categoría
+Tags
+Adjuntos (opcional pero recomendado):
+Permitir adjuntar “archivos” de forma local usando:
+File input y convertir a Base64 (solo si el tamaño es pequeño, con límite y aviso)
+O alternativa liviana: guardar solo el nombre del archivo + notas + link y explicar que no hay nube.
+________________________________________
+🟦 PÁGINA 2: STATUS POR HORA (REGISTRO PUNTUAL)
+Objetivo
+Registrar qué estás haciendo por hora específica, como bitácora de trabajo y productividad.
+Requisitos funcionales:
+Vista por día con selector de fecha
+Para ese día, mostrar una tabla/agenda por horas (ej: 06:00–23:00) configurable
+Cada bloque horario debe permitir registrar:
+Hora (obligatoria, formato HH:MM)
+Status (obligatorio; ejemplo: “En reunión”, “Deep work”, “Correos”, “Descanso”, “Aprendizaje”, “Bloqueado”, “Otro”)
+Actividad / Detalle (opcional)
+Proyecto/Categoría (opcional; conectar con categorías de página 1 si existe)
+Resultado / Entregable (opcional)
+Nivel de energía (opcional 1–5)
+Nivel de enfoque (opcional 1–5)
+Interacciones obligatorias:
+Crear/editar/eliminar un registro horario
+Copiar rápido (status, detalle, resultado)
+Botón “Duplicar bloque” (copiar registro de una hora a otra)
+Guardado automático en Local Storage
+UX recomendado:
+Vista día con bloques (tipo agenda)
+Colores suaves por tipo de status (sin exagerar)
+Indicador visual de horas registradas vs vacías
+________________________________________
+🟦 PÁGINA 3: RESUMEN / REPORTES
+Objetivo
+Convertir los registros horarios en información útil.
+Reportes obligatorios:
+Resumen del día
+Total de bloques registrados
+Distribución por status (cuántos y %)
+Top categorías/proyectos
+Lista de “resultados/entregables” del día
+Resumen semanal / mensual
+Selector de rango (semana o mes)
+Conteo por status
+Horas aproximadas por status (cada bloque = 1 hora o intervalo configurable)
+Días con más productividad (según bloques con “Deep work” o similar)
+Exportable:
+Botón “Copiar resumen diario” (texto formateado)
+Botón “Exportar reporte” (JSON o TXT simple)
+(Si haces gráficos, usa Canvas simple o barras con CSS, no dependas de librerías externas.)
+________________________________________
+📤 EXPORTAR / 📥 IMPORTAR (OBLIGATORIO)
+Exportar todo: registros de página 1 + status por hora + configuración
+Importar JSON:
+Validar estructura
+Preguntar: Sobrescribir vs Fusionar
+Evitar duplicados con IDs únicos
+________________________________________
+🧩 MODELO DE DATOS EN LOCAL STORAGE (OBLIGATORIO)
+Define estructura clara:
+infoItems[] (registros de archivos/información)
+hourStatusByDate{ "YYYY-MM-DD": [ {hora, status, detalle,...} ] }
+settings{ rangoHoras, intervaloMinutos, statusPresets, categorias, ... }
+Cada registro debe tener:
+id único
+createdAt, updatedAt
+________________________________________
+⚙️ CONFIGURACIÓN (RECOMENDADO)
+En un panel o modal:
+Rango de horas (inicio/fin)
+Intervalo de tiempo (60 min por defecto)
+Lista de status predefinidos editable
+Categorías predefinidas editable
+________________________________________
+🎨 UI/UX
+Minimalista, rápido, legible
+Mobile-first
+Feedback visual (toast) al guardar/copiar/importar/exportar
+Confirmación al eliminar
+Accesibilidad básica (botones grandes, contraste correcto)
+________________________________________
+📦 ENTREGABLES ESPERADOS
+Archivos:
+index.html
+styles.css
+script.js
+

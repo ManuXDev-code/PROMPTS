@@ -1,0 +1,157 @@
+🧠 PROMPT PARA GEMINI 3 PRO
+Proyecto: Plataforma Financiera Básica para Profesionales y Empresas (Local Storage, Offline)
+Actúa como arquitecto de software full-stack, analista financiero y diseñador UX/UI.
+Desarrolla una plataforma web financiera básica, usable en PC y móvil, que funcione offline y guarde todo exclusivamente en Local Storage (sin nube, sin BD externa, sin login).
+El objetivo es que un profesional o pequeña empresa pueda registrar ingresos, gastos, cuentas, y ver reportes simples para tomar decisiones.
+________________________________________
+🔒 Restricciones técnicas obligatorias
+❌ No usar base de datos en la nube
+❌ No usar memoria en la nube
+❌ No usar autenticación externa
+✅ Persistencia total en Local Storage
+✅ Funciona offline
+✅ Responsive (PC/móvil)
+✅ HTML + CSS + JavaScript puro (sin frameworks pesados)
+✅ Código modular, claro, comentado
+✅ Exportar/Importar todo en JSON
+✅ Validar datos al importar
+✅ Respetar formato numérico: usar separador decimal coma si se muestra (ej: 1.234,56 según configuración regional)
+________________________________________
+✅ ESTRUCTURA DE LA PLATAFORMA (5 PÁGINAS)
+Inicio / Resumen (Dashboard)
+Movimientos (Ingresos y Gastos)
+Cuentas y Saldos (Caja / Bancos)
+Presupuesto (Mensual)
+Reportes + Exportar/Importar
+Navegación por tabs o menú.
+________________________________________
+🟦 PÁGINA 1: DASHBOARD (RESUMEN GENERAL)
+Objetivo
+Ver el estado financiero de forma rápida.
+Mostrar:
+Saldo total actual (suma de cuentas)
+Ingresos del mes actual
+Gastos del mes actual
+Resultado del mes (ingresos - gastos)
+Top 5 categorías de gastos
+Alertas simples:
+“Gasto alto” si una categoría supera el presupuesto mensual
+“Saldo bajo” si una cuenta cae por debajo de un umbral configurable
+(Los gráficos deben ser simples: barras CSS o canvas básico, sin librerías grandes.)
+________________________________________
+🟦 PÁGINA 2: MOVIMIENTOS (INGRESOS / GASTOS)
+Cada movimiento debe contener:
+Tipo: Ingreso o Gasto (obligatorio)
+Monto (obligatorio)
+Fecha (obligatorio)
+Categoría (obligatorio)
+Cuenta asociada (obligatorio: caja/banco/etc.)
+Descripción / nota (opcional)
+Método de pago (opcional: efectivo, transferencia, tarjeta, yape/plin, etc.)
+Documento/Referencia (opcional: número de boleta/factura)
+Etiquetas (opcional)
+Funcionalidades:
+Crear / editar / eliminar movimientos
+Búsqueda por texto
+Filtros:
+Rango de fechas
+Tipo (ingreso/gasto)
+Categoría
+Cuenta
+Método de pago
+Orden:
+Fecha
+Monto
+Duplicar movimiento (para registros repetitivos)
+Confirmación al eliminar
+Guardado automático
+________________________________________
+🟦 PÁGINA 3: CUENTAS Y SALDOS (CAJA / BANCOS)
+Objetivo
+Gestionar múltiples “bolsillos” financieros.
+Cada cuenta debe incluir:
+Nombre (ej: “Caja”, “BCP”, “Interbank”)
+Tipo (efectivo / banco / billetera digital / otro)
+Moneda (PEN, USD, etc.) (simple)
+Saldo inicial
+Saldo actual (calculado)
+Umbral mínimo para alerta (opcional)
+Funcionalidades:
+Crear / editar / eliminar cuentas
+Transferencias entre cuentas:
+Desde cuenta A → cuenta B
+Monto + fecha + nota
+Registrar como evento de transferencia (sin afectar ingresos/gastos, pero sí saldos)
+Recalcular saldos automáticamente según movimientos + transferencias
+Bloquear eliminación de una cuenta si tiene movimientos (o pedir reasignación)
+________________________________________
+🟦 PÁGINA 4: PRESUPUESTO MENSUAL
+Objetivo
+Definir presupuesto por categoría y comparar con gasto real.
+Requisitos:
+Selección de mes (YYYY-MM)
+Presupuesto por categorías (principalmente gastos):
+categoría → monto objetivo
+Comparación automática:
+Presupuesto vs gasto real del mes
+Diferencia (restante o excedido)
+Indicadores:
+Verde si va bien
+Alerta si excede
+Copiar resumen del presupuesto (texto)
+(Debe permitir crear categorías personalizadas.)
+________________________________________
+🟦 PÁGINA 5: REPORTES + EXPORTAR/IMPORTAR
+Reportes obligatorios:
+Flujo mensual
+Ingresos y gastos por mes (últimos 6–12 meses si existe data)
+Gastos por categoría
+Ranking + porcentaje
+Ingresos por categoría/cliente (opcional)
+Si el usuario agrega “cliente” como etiqueta o campo opcional
+Reporte por cuenta
+Entradas/salidas por cuenta
+Exportables:
+Copiar reporte mensual (texto formateado)
+Exportar CSV de movimientos (opcional)
+Exportar JSON total (obligatorio)
+Importación:
+Importar JSON
+Validar estructura
+Preguntar: Sobrescribir o Fusionar
+Evitar duplicados usando IDs únicos
+________________________________________
+🧩 MODELO DE DATOS EN LOCAL STORAGE (OBLIGATORIO)
+Estructura sugerida:
+settings:
+monedaPorDefecto
+formatoDecimal (coma)
+categoriasIngreso[]
+categoriasGasto[]
+accounts[]:
+id, name, type, currency, initialBalance, minAlert, createdAt, updatedAt
+transactions[]:
+id, type, amount, date, category, accountId, description, method, reference, tags[], createdAt, updatedAt
+transfers[]:
+id, fromAccountId, toAccountId, amount, date, note
+budgetsByMonth:
+{ "YYYY-MM": { "categoria": monto, ... } }
+Los saldos deben calcularse en tiempo real (o al cargar) usando:
+saldo = saldoInicial + ingresos - gastos - transferenciasSalientes + transferenciasEntrantes
+________________________________________
+⚙️ Requisitos de calidad y UX
+Guardado automático y feedback visual (“Guardado ✅”, “Copiado ✅”)
+Validación: montos numéricos, fechas, campos obligatorios
+Confirmación de eliminación
+Interfaz simple y rápida para uso diario
+Accesibilidad básica (tamaño de botones, contraste)
+________________________________________
+📤 IMPORTANTE: NO CONECTAR A INTERNET
+La app debe funcionar totalmente offline.
+Si usas una librería para CSV/Excel, inclúyela como archivo local o explica cómo empaquetarla para uso offline.
+________________________________________
+📦 ENTREGABLES ESPERADOS
+index.html
+styles.css
+script.js
+
